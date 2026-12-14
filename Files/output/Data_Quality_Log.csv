@@ -1,0 +1,60 @@
+IssueID,Table,Check,Status,Finding,RecordsAffected,DecisionOrRule,BeforeCount,AfterCount,CheckedBy
+DQ01,SalesTransactions2024.csv,Row count vs Dataset_Record_Counts.csv,PASS,"244,655 rows loaded vs 244,655 in the reference file",0,No action: file loaded completely,244655,244655,Keren Oyem
+DQ02,SalesTransactions2025.csv,Row count vs Dataset_Record_Counts.csv,PASS,"264,033 rows loaded vs 264,033 in the reference file",0,No action: file loaded completely,264033,264033,Keren Oyem
+DQ03,SalesLineItems2024.csv,Row count vs Dataset_Record_Counts.csv,PASS,"592,646 rows loaded vs 592,646 in the reference file",0,No action: file loaded completely,592646,592646,Keren Oyem
+DQ04,SalesLineItems2025.csv,Row count vs Dataset_Record_Counts.csv,PASS,"639,995 rows loaded vs 639,995 in the reference file",0,No action: file loaded completely,639995,639995,Keren Oyem
+DQ05,StoreFootfall2024.csv,Row count vs Dataset_Record_Counts.csv,PASS,"8,784 rows loaded vs 8,784 in the reference file",0,No action: file loaded completely,8784,8784,Keren Oyem
+DQ06,StoreFootfall2025.csv,Row count vs Dataset_Record_Counts.csv,PASS,"8,760 rows loaded vs 8,760 in the reference file",0,No action: file loaded completely,8760,8760,Keren Oyem
+DQ07,Stores,Group stores present,PASS,"Stores table holds ['ST03', 'ST04']; expected ['ST03', 'ST04']",0,No action,,,Keren Oyem
+DQ08,Stores,Opening hours,PASS,"OpeningHour = 8, ClosingHour = 20 for all stores: True",0,A complete day therefore has 12 hourly visitor counts (hours 8 to 19),,,Keren Oyem
+DQ09,SalesTransactions2024.csv,Missing values in key fields,PASS,0 missing values across 4 key columns,0,No action,,,Keren Oyem
+DQ10,SalesTransactions2025.csv,Missing values in key fields,PASS,0 missing values across 4 key columns,0,No action,,,Keren Oyem
+DQ11,SalesLineItems2024.csv,Missing values in key fields,PASS,0 missing values across 7 key columns,0,No action,,,Keren Oyem
+DQ12,SalesLineItems2025.csv,Missing values in key fields,PASS,0 missing values across 7 key columns,0,No action,,,Keren Oyem
+DQ13,StoreFootfall2024.csv,Missing values in key fields,PASS,0 missing values across 4 key columns,0,No action,,,Keren Oyem
+DQ14,StoreFootfall2025.csv,Missing values in key fields,PASS,0 missing values across 4 key columns,0,No action,,,Keren Oyem
+DQ15,SalesTransactions2024.csv,"OriginalTransactionID blank for Sale, filled for Return",PASS,0 rows break the rule; 0 rows with a TransactionType other than Sale/Return,0,"Expected blanks by design, no action",,,Keren Oyem
+DQ16,SalesTransactions2025.csv,"OriginalTransactionID blank for Sale, filled for Return",PASS,0 rows break the rule; 0 rows with a TransactionType other than Sale/Return,0,"Expected blanks by design, no action",,,Keren Oyem
+DQ17,SalesTransactions2024.csv,Transaction dates inside the file year,PASS,Dates run 2024-01-01 to 2024-12-31; 0 outside 2024; 0 missing,0,No action,,,Keren Oyem
+DQ18,SalesTransactions2024.csv,Transactions inside opening hours (08:00 to 19:59),PASS,0 transactions outside opening hours,0,No action,,,Keren Oyem
+DQ19,SalesTransactions2025.csv,Transaction dates inside the file year,PASS,Dates run 2025-01-01 to 2025-12-31; 0 outside 2025; 0 missing,0,No action,,,Keren Oyem
+DQ20,SalesTransactions2025.csv,Transactions inside opening hours (08:00 to 19:59),PASS,0 transactions outside opening hours,0,No action,,,Keren Oyem
+DQ21,StoreFootfall2024.csv,Footfall grid complete (days x 12 hours x stores),PASS,"8,784 rows vs 8,784 expected store-hours",0,No action: every store-hour is present,8784,8784,Keren Oyem
+DQ22,StoreFootfall2024.csv,Footfall key unique (StoreID + date + hour),PASS,0 duplicate keys,0,No action,,,Keren Oyem
+DQ23,StoreFootfall2024.csv,"VisitorCount values (zeros, negatives, missing)",PASS,"0 zeros, 0 negatives, 0 missing store-hours",0,No action: all counts are positive and present,,,Keren Oyem
+DQ24,StoreFootfall2025.csv,Footfall grid complete (days x 12 hours x stores),PASS,"8,760 rows vs 8,760 expected store-hours",0,No action: every store-hour is present,8760,8760,Keren Oyem
+DQ25,StoreFootfall2025.csv,Footfall key unique (StoreID + date + hour),PASS,0 duplicate keys,0,No action,,,Keren Oyem
+DQ26,StoreFootfall2025.csv,"VisitorCount values (zeros, negatives, missing)",PASS,"0 zeros, 0 negatives, 0 missing store-hours",0,No action: all counts are positive and present,,,Keren Oyem
+DQ27,SalesTransactions2024.csv,TransactionID unique within the file,PASS,"244,655 rows, 244,655 distinct IDs",0,No action,,,Keren Oyem
+DQ28,SalesTransactions2025.csv,TransactionID unique within the file,PASS,"264,033 rows, 264,033 distinct IDs",0,No action,,,Keren Oyem
+DQ29,SalesLineItems2024.csv,SalesLineID unique within the file,PASS,"592,646 rows, 592,646 distinct IDs",0,No action,,,Keren Oyem
+DQ30,SalesLineItems2025.csv,SalesLineID unique within the file,PASS,"639,995 rows, 639,995 distinct IDs",0,No action,,,Keren Oyem
+DQ31,txn_all,Append: combined rows = 2024 + 2025,PASS,"508,688 combined rows vs 508,688 expected",0,No action: appended without losing or duplicating rows,508688,508688,Keren Oyem
+DQ32,lines_all,Append: combined rows = 2024 + 2025,PASS,"1,232,641 combined rows vs 1,232,641 expected",0,No action: appended without losing or duplicating rows,1232641,1232641,Keren Oyem
+DQ33,foot_all,Append: combined rows = 2024 + 2025,PASS,"17,544 combined rows vs 17,544 expected",0,No action: appended without losing or duplicating rows,17544,17544,Keren Oyem
+DQ34,txn_all,Column names and types equal in 2024 and 2025,PASS,Identical,0,No action,,,Keren Oyem
+DQ35,lines_all,Column names and types equal in 2024 and 2025,PASS,Identical,0,No action,,,Keren Oyem
+DQ36,foot_all,Column names and types equal in 2024 and 2025,PASS,Identical,0,No action,,,Keren Oyem
+DQ37,txn_all,Key unique after append: TransactionID,PASS,"508,688 rows, 508,688 distinct keys",0,No action: no ID is reused across years,,,Keren Oyem
+DQ38,lines_all,Key unique after append: SalesLineID,PASS,"1,232,641 rows, 1,232,641 distinct keys",0,No action: no ID is reused across years,,,Keren Oyem
+DQ39,foot_all,Key unique after append: StoreID + ObservationDate + HourOfDay,PASS,"17,544 rows, 17,544 distinct keys",0,No action: no ID is reused across years,,,Keren Oyem
+DQ40,combined tables,Unmatched references: Lines with no transaction header,PASS,0 rows,0,No action,,,Keren Oyem
+DQ41,combined tables,Unmatched references: Transactions with no lines,PASS,0 rows,0,No action,,,Keren Oyem
+DQ42,combined tables,Unmatched references: Returns whose original transaction is missing,PASS,0 rows,0,No action,,,Keren Oyem
+DQ43,combined tables,Unmatched references: Return lines whose original line is missing,PASS,0 rows,0,No action,,,Keren Oyem
+DQ44,combined tables,Unmatched references: Returns dated before their original sale,PASS,0 rows,0,No action,,,Keren Oyem
+DQ45,combined tables,Unmatched references: Transactions for stores outside Group 1,PASS,0 rows,0,No action,,,Keren Oyem
+DQ46,combined tables,Unmatched references: Footfall rows for stores outside Group 1,PASS,0 rows,0,No action,,,Keren Oyem
+DQ47,lines_all,"Quantity, price and discount signs",PASS,0 lines break the rules (Sale: positive quantity and discount >= 0; Return: negative quantity and discount <= 0; price > 0),0,No action: signed values are kept as supplied,,,Keren Oyem
+DQ48,SalesTransactions,Clean copy: before and after counts,PASS,0 rows excluded,0,No rows excluded: every record passed the rules,508688,508688,Keren Oyem
+DQ49,SalesLineItems,Clean copy: before and after counts,PASS,0 rows excluded,0,No rows excluded: every record passed the rules,1232641,1232641,Keren Oyem
+DQ50,StoreFootfall,Clean copy: before and after counts,PASS,0 rows excluded,0,No rows excluded: every record passed the rules,17544,17544,Keren Oyem
+DQ51,store_hour,Sales hours with no footfall row,PASS,"0 sales hours (net sales 0.00, 0 purchases)",0,No action: every sales hour has a footfall row,,,Keren Oyem
+DQ52,control totals,Net sales CAD: lines kept,PASS,"value 140,893,696.52 vs 140,893,696.52",0,Totals agree after the join,140893696.5,140893696.5,Keren Oyem
+DQ53,control totals,Net sales CAD: after joining lines to headers,PASS,"value 140,893,696.52 vs 140,893,696.52",0,Totals agree after the join,140893696.5,140893696.5,Keren Oyem
+DQ54,control totals,Net sales CAD: store-hour sales summary,PASS,"value 140,893,696.52 vs 140,893,696.52",0,Totals agree after the join,140893696.5,140893696.5,Keren Oyem
+DQ55,control totals,Net sales CAD: store-hour table (sales joined to footfall),PASS,"value 140,893,696.52 vs 140,893,696.52",0,Totals agree after the join,140893696.5,140893696.5,Keren Oyem
+DQ56,control totals,Line rows kept vs rows after the join,PASS,"value 1,232,641.00 vs 1,232,641.00",0,Totals agree after the join,1232641,1232641,Keren Oyem
+DQ57,control totals,Purchases: store-hour sales summary,PASS,"value 495,755.00 vs 495,755.00",0,Totals agree after the join,495755,495755,Keren Oyem
+DQ58,control totals,Purchases: store-hour table,PASS,"value 495,755.00 vs 495,755.00",0,Totals agree after the join,495755,495755,Keren Oyem
+DQ59,store_hour,Visitor counts set to missing (never zero),PASS,"0 store-hours set to missing out of 17,544",0,No action: visitor coverage is 100%,17544,17544,Keren Oyem

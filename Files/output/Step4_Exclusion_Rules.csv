@@ -1,0 +1,5 @@
+Table,Rule,Rows
+SalesTransactions,StoreID not in Group 1,0
+SalesTransactions,Missing or invalid transaction date,0
+SalesLineItems,No matching transaction header,0
+StoreFootfall,"Store outside Group 1, missing date, or hour outside 8 to 19",0

@@ -1,0 +1,13 @@
+Control total,Value,Should equal,Compared with,Difference,Status
+Net sales CAD: all lines (before exclusions),140893696.51997998,,,,info
+Net sales CAD: lines excluded (no header),-1.895427703857422e-05,,,,info
+Net sales CAD: lines kept,140893696.51999894,140893696.51999894,,0.0,PASS
+Net sales CAD: after joining lines to headers,140893696.5199898,140893696.51999894,kept lines,-9.149312973022461e-06,PASS
+Net sales CAD: store-hour sales summary,140893696.5200006,140893696.5199898,joined lines,1.0818243026733398e-05,PASS
+Net sales CAD: store-hour table (sales joined to footfall),140893696.5200006,140893696.5200006,sales summary (no sales dropped by the join),0.0,PASS
+"Sales hours with no footfall row: net sales CAD (kept, visitors missing)",0.0,,information,,info
+Line rows kept vs rows after the join,1232641.0,1232641.0,no duplicates created,0.0,PASS
+Purchases: distinct Sale TransactionIDs,495755.0,,,,info
+Purchases: store-hour sales summary,495755.0,495755.0,distinct Sale IDs,0.0,PASS
+Purchases: store-hour table,495755.0,495755.0,sales summary (no purchases dropped by the join),0.0,PASS
+"Sales hours with no footfall row: purchases (kept, visitors missing)",0.0,,information,,info
